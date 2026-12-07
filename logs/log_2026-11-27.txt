@@ -1,0 +1,254 @@
+2026-11-27 08:18:52 | INFO  | process_run_requests                          | #1 AREA_INFORMATION | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:19:12 | ERROR | het_dynamics.cas_area_information_report      | OperationalError: DPY-6005: cannot connect to database (CONNECTION_ID=z5cZ5TA2Jg0x4Ln/GrQOwQ==).
+timed out | 0.33 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:19:22 | INFO  | process_run_requests                          | #2 BALANCE_METER_CALCULATING_REPORT | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:19:42 | ERROR | het_dynamics.cas_balance_meter_calculating_report | OperationalError: DPY-6005: cannot connect to database (CONNECTION_ID=86PR7pGIVLIMShRpStnh1w==).
+timed out | 0.33 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:19:52 | INFO  | process_run_requests                          | #3 CAS_DAILY_DATA_REPORT | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:20:15 | INFO  | het_dynamics.cas_daily_data_report            | total: 247, existing: 0, inserted: 247 | 0.39 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:20:22 | INFO  | process_run_requests                          | #4 COMMISSIONING_STATUS_LAST_3DAYS | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:21:06 | INFO  | het_dynamics.cas_commissioning_status_last_3days | total: 173967, existing: 0, inserted: 173967 | 0.73 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:21:12 | INFO  | process_run_requests                          | #5 DIRECT_METER_REPORT | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:21:15 | INFO  | het_dynamics.cas_direct_meter_report          | total: 15292, existing: 0, inserted: 15292 | 0.05 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:21:22 | INFO  | process_run_requests                          | #6 NO_METER_DATA_REPORT | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:23:38 | INFO  | het_dynamics.cas_no_meter_data_report         | total: 532679, existing: 0, inserted: 532679 | 2.27 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:23:42 | INFO  | process_run_requests                          | #7 NOT_COM_METERS | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:24:23 | INFO  | het_dynamics.cas_not_com_meters               | total: 61616, existing: 0, inserted: 61616 | 0.68 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:24:32 | INFO  | process_run_requests                          | #8 RELAY_STATUS_STATISTICS | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:25:27 | INFO  | het_dynamics.cas_relay_status_statistics      | total: 294444, existing: 0, inserted: 294444 | 0.92 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:25:32 | INFO  | process_run_requests                          | #9 TR_LOAD_PROFILE_REPORT | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:26:05 | INFO  | het_dynamics.cas_tr_load_profile_report       | total: 173967, existing: 0, inserted: 173967 | 0.56 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:26:12 | INFO  | process_run_requests                          | #10 AREA_INFORMATION | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:26:31 | INFO  | het_dynamics.cas_area_information_report      | total: 173967, existing: 0, inserted: 173967 | 0.32 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:26:42 | INFO  | process_run_requests                          | #11 BALANCE_METER_CALCULATING_REPORT | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 08:28:34 | INFO  | het_dynamics.cas_balance_meter_calculating_report | total: 173967, existing: 0, inserted: 173967 | 1.86 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:01:22 | INFO  | process_run_requests                          | #12 BILLING_CAS_MISMATCH | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:01:22 | ERROR | process_run_requests                          | #12 error: unknown task BILLING_CAS_MISMATCH
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:01:52 | INFO  | process_run_requests                          | #13 BILLING_CAS_MISMATCH | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:01:52 | ERROR | process_run_requests                          | #13 error: unknown task BILLING_CAS_MISMATCH
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:03:12 | INFO  | process_run_requests                          | #14 BILLING_CAS_MISMATCH | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:03:12 | ERROR | process_run_requests                          | #14 error: unknown task BILLING_CAS_MISMATCH
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:03:42 | INFO  | process_run_requests                          | #15 BILLING_CAS_MISMATCH | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:03:42 | ERROR | process_run_requests                          | #15 error: unknown task BILLING_CAS_MISMATCH
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:04:32 | INFO  | process_run_requests                          | #16 BILLING_CAS_MISMATCH | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:04:32 | ERROR | process_run_requests                          | #16 error: unknown task BILLING_CAS_MISMATCH
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:05:04 | INFO  | process_run_requests                          | #17 BILLING_CAS_MISMATCH | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:07:25 | INFO  | het_dynamics.v_billing_cas_mismatch           | total: 123361, existing: 0, inserted: 123361 | 2.35 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:17:04 | INFO  | process_run_requests                          | #18 CASDA_BOR_BILINGDA_YOQ | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:17:04 | ERROR | process_run_requests                          | #18 error: unknown task CASDA_BOR_BILINGDA_YOQ
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:18:32 | INFO  | process_run_requests                          | #19 CASDA_BOR_BILINGDA_YOQ | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:18:32 | ERROR | process_run_requests                          | #19 error: unknown task CASDA_BOR_BILINGDA_YOQ
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:19:18 | INFO  | process_run_requests                          | #20 CASDA_BOR_BILINGDA_YOQ | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:19:18 | ERROR | process_run_requests                          | #20 error: unknown task CASDA_BOR_BILINGDA_YOQ
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:19:48 | INFO  | process_run_requests                          | #21 CASDA_BOR_BILINGDA_YOQ | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:19:48 | ERROR | process_run_requests                          | #21 error: unknown task CASDA_BOR_BILINGDA_YOQ
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:20:48 | INFO  | process_run_requests                          | #22 CASDA_BOR_BILINGDA_YOQ | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:20:48 | ERROR | process_run_requests                          | #22 error: unknown task CASDA_BOR_BILINGDA_YOQ
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:21:08 | INFO  | process_run_requests                          | #23 CASDA_BOR_BILINGDA_YOQ | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:21:08 | ERROR | process_run_requests                          | #23 error: unknown task CASDA_BOR_BILINGDA_YOQ
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:21:32 | INFO  | process_run_requests                          | #24 CASDA_BOR_BILINGDA_YOQ | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:21:58 | INFO  | het_dynamics.v_casda_bor_bilingda_yoq         | total: 29582, existing: 0, inserted: 29582 | 0.44 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:24:12 | INFO  | process_run_requests                          | #25 DUBLICATE_ASKUE_METERS | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:24:12 | ERROR | process_run_requests                          | #25 error: unknown task DUBLICATE_ASKUE_METERS
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:25:16 | INFO  | process_run_requests                          | #26 DUBLICATE_ASKUE_METERS | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:26:57 | INFO  | het_dynamics.v_dublicate_askue_meters         | total: 12795, existing: 0, inserted: 12795 | 1.68 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:45:16 | ERROR | process_run_requests                          | claim: HTTPError: 500 Server Error: Internal Server Error for url: http://127.0.0.1:8000/api/sources/run-requests/claim/
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:49:30 | INFO  | process_schedule_tick                         | auto queued: AREA_INFORMATION
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:49:40 | INFO  | process_run_requests                          | #27 AREA_INFORMATION | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 09:49:59 | INFO  | het_dynamics.cas_area_information_report      | total: 173973, existing: 0, inserted: 173973 | 0.33 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:00:30 | INFO  | process_schedule_tick                         | auto queued: BALANCE_METER_CALCULATING_REPORT, BILLING_CAS_MISMATCH, CAS_ALL, CAS_DAILY_DATA_REPORT, CASDA_BOR_BILINGDA_YOQ, COMMISSIONING_STATUS_LAST_3DAYS, DIRECT_METER_REPORT, DUBLICATE_ASKUE_METERS, NO_METER_DATA_REPORT, NOT_COM_METERS, RELAY_STATUS_STATISTICS, TR_LOAD_PROFILE_REPORT
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:00:40 | INFO  | process_run_requests                          | #28 BALANCE_METER_CALCULATING_REPORT | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:02:29 | INFO  | het_dynamics.cas_balance_meter_calculating_report | total: 173993, existing: 0, inserted: 173993 | 1.82 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:02:40 | INFO  | process_run_requests                          | #29 BILLING_CAS_MISMATCH | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:02:40 | ERROR | het_dynamics.v_billing_cas_mismatch           | InsufficientPrivilege: ОШИБКА:  нет доступа к таблице het_billing_customers_20261127
+CONTEXT:  SQL-оператор: "
+        SELECT
+            soato,
+            customerType,
+            accountId,
+            meterNo,
+            lastPokDate,
+            balanceCustomer,
+            relayStatus,
+            meterStatus,
+            consumer_status
+        FROM het_billing.het_billing_customers_20261127
+        WHERE meter_state NOT IN ('Заменен', 'Снят', 'Нет счетчика', '')
+          AND (
+                consumer_status NOT IN (
+                    SELECT status
+                    FROM het_billing.customer_not_showed_status
+                )
+                OR consumer_status IS NULL
+              )
+          AND (
+                het_billing.is_askue(meterNo) = 1
+                OR COALESCE(tariff_code, '') <> '514'
+              )"
+функция PL/pgSQL het_billing.get_daily_table(text), строка 11, оператор RETURN QUERY
+ | 0.0 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:02:50 | INFO  | process_run_requests                          | #30 CAS_ALL | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:40:33 | INFO  | het_dynamics.cas_all                          | total: 9232042, existing: 0, inserted: 9232042 | 37.72 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:40:40 | INFO  | process_run_requests                          | #32 CASDA_BOR_BILINGDA_YOQ | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:40:42 | ERROR | het_dynamics.v_casda_bor_bilingda_yoq         | InsufficientPrivilege: ОШИБКА:  нет доступа к таблице het_billing_customers_20261127
+CONTEXT:  SQL-оператор: "
+        SELECT
+            soato,
+            customerType,
+            accountId,
+            meterNo,
+            lastPokDate,
+            balanceCustomer,
+            relayStatus,
+            meterStatus,
+            consumer_status
+        FROM het_billing.het_billing_customers_20261127
+        WHERE meter_state NOT IN ('Заменен', 'Снят', 'Нет счетчика', '')
+          AND (
+                consumer_status NOT IN (
+                    SELECT status
+                    FROM het_billing.customer_not_showed_status
+                )
+                OR consumer_status IS NULL
+              )
+          AND (
+                het_billing.is_askue(meterNo) = 1
+                OR COALESCE(tariff_code, '') <> '514'
+              )"
+функция PL/pgSQL het_billing.get_daily_table(text), строка 11, оператор RETURN QUERY
+ | 0.04 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:40:50 | INFO  | process_run_requests                          | #31 CAS_DAILY_DATA_REPORT | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:41:32 | INFO  | het_dynamics.cas_daily_data_report            | total: 247, existing: 0, inserted: 247 | 0.7 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:41:40 | INFO  | process_run_requests                          | #33 COMMISSIONING_STATUS_LAST_3DAYS | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:42:27 | INFO  | het_dynamics.cas_commissioning_status_last_3days | total: 173990, existing: 0, inserted: 173990 | 0.8 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:42:30 | INFO  | process_run_requests                          | #34 DIRECT_METER_REPORT | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:43:01 | INFO  | het_dynamics.cas_direct_meter_report          | total: 15292, existing: 0, inserted: 15292 | 0.53 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:43:10 | INFO  | process_run_requests                          | #35 DUBLICATE_ASKUE_METERS | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:43:10 | ERROR | het_dynamics.v_dublicate_askue_meters         | InsufficientPrivilege: ОШИБКА:  нет доступа к таблице het_billing_customers_20261127
+CONTEXT:  SQL-оператор: "
+        SELECT
+            soato,
+            customerType,
+            accountId,
+            meterNo,
+            lastPokDate,
+            balanceCustomer,
+            relayStatus,
+            meterStatus,
+            consumer_status
+        FROM het_billing.het_billing_customers_20261127
+        WHERE meter_state NOT IN ('Заменен', 'Снят', 'Нет счетчика', '')
+          AND (
+                consumer_status NOT IN (
+                    SELECT status
+                    FROM het_billing.customer_not_showed_status
+                )
+                OR consumer_status IS NULL
+              )
+          AND (
+                het_billing.is_askue(meterNo) = 1
+                OR COALESCE(tariff_code, '') <> '514'
+              )"
+функция PL/pgSQL het_billing.get_daily_table(text), строка 11, оператор RETURN QUERY
+ | 0.0 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:43:20 | INFO  | process_run_requests                          | #36 NO_METER_DATA_REPORT | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:45:22 | INFO  | het_dynamics.cas_no_meter_data_report         | total: 529858, existing: 0, inserted: 529858 | 2.03 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:45:30 | INFO  | process_run_requests                          | #37 NOT_COM_METERS | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:46:53 | INFO  | het_dynamics.cas_not_com_meters               | total: 61638, existing: 0, inserted: 61638 | 1.38 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:47:00 | INFO  | process_run_requests                          | #38 RELAY_STATUS_STATISTICS | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:48:56 | INFO  | het_dynamics.cas_relay_status_statistics      | total: 407872, existing: 0, inserted: 407872 | 1.93 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:49:00 | INFO  | process_run_requests                          | #39 TR_LOAD_PROFILE_REPORT | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 13:49:30 | INFO  | het_dynamics.cas_tr_load_profile_report       | total: 173990, existing: 0, inserted: 173990 | 0.51 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 14:38:30 | INFO  | process_run_requests                          | #40 CASDA_BOR_BILINGDA_YOQ | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 14:44:18 | INFO  | het_dynamics.v_casda_bor_bilingda_yoq         | total: 7275514, existing: 0, inserted: 7275514 | 5.8 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 14:44:19 | INFO  | process_run_requests                          | #41 BILLING_CAS_MISMATCH | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 14:44:55 | INFO  | het_dynamics.v_billing_cas_mismatch           | total: 17728, existing: 0, inserted: 17728 | 0.59 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 14:44:59 | INFO  | process_run_requests                          | #42 DUBLICATE_ASKUE_METERS | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-27 14:45:25 | INFO  | het_dynamics.v_dublicate_askue_meters         | total: 1720, existing: 0, inserted: 1720 | 0.43 min
+------------------------------------------------------------------------------------------------------------------------

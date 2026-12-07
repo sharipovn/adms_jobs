@@ -1,0 +1,48 @@
+2026-11-26 10:43:46 | ERROR | het_dynamics.cas_area_information_report      | OperationalError: DPY-6005: cannot connect to database (CONNECTION_ID=1hnpQH2hfmkYoXjMhrJ3FA==).
+[WinError 10061] No connection could be made because the target machine actively refused it | 0.03 min
+2026-11-26 10:47:35 | INFO  | het_dynamics.cas_area_information_report      | total: 173936, existing: 0, inserted: 173936 | 0.35 min
+2026-11-26 12:27:02 | INFO  | het_dynamics.cas_area_information_report      | total: 173939, existing: 173936, inserted: 0 | 0.13 min
+2026-11-26 12:29:00 | INFO  | het_dynamics.cas_area_information_report      | total: 173939, existing: 173936, inserted: 0 | 0.13 min
+2026-11-26 12:43:38 | INFO  | het_dynamics.cas_area_information_report      | total: 173939, existing: 173936, inserted: 0 | 0.2 min
+2026-11-26 12:44:06 | INFO  | het_dynamics.cas_tr_load_profile_report       | total: 173939, existing: 0, inserted: 173939 | 0.45 min
+2026-11-26 12:55:56 | ERROR | het_dynamics.cas_balance_meter_calculating_report  | SyntaxError: ОШИБКА:  INSERT содержит больше целевых столбцов, чем выражений
+LINE 9:     avg_current_l1, avg_current_l2, avg_current_l3,
+            ^
+ | 0.45 min
+2026-11-26 12:59:47 | INFO  | het_dynamics.cas_balance_meter_calculating_report  | total: 173939, existing: 0, inserted: 173939 | 0.88 min
+2026-11-26 14:18:11 | ERROR | het_dynamics.cas_direct_meter_report          | UndefinedTable: ОШИБКА:  отношение "het_dynamics.cas_direct_meter_report" не существует
+LINE 1: SELECT count(*) FROM het_dynamics.cas_direct_meter_report WH...
+                             ^
+ | 0.04 min
+2026-11-26 14:20:51 | INFO  | het_dynamics.cas_direct_meter_report          | total: 15175, existing: 0, inserted: 15175 | 0.5 min
+2026-11-26 14:31:44 | ERROR | het_dynamics.cas_commissioning_status_last_3days | UndefinedTable: ОШИБКА:  отношение "het_dynamics.cas_commissioning_status_last_3days" не существует
+LINE 1: SELECT count(*) FROM het_dynamics.cas_commissioning_status_l...
+                             ^
+ | 0.54 min
+2026-11-26 14:32:59 | INFO  | het_dynamics.cas_commissioning_status_last_3days | total: 173941, existing: 0, inserted: 173941 | 0.74 min
+2026-11-26 15:00:16 | ERROR | het_dynamics.cas_no_meter_data_report         | ValueError: A string literal cannot contain NUL (0x00) characters. | 1.19 min
+2026-11-26 15:03:21 | INFO  | het_dynamics.cas_no_meter_data_report         | total: 522159, existing: 0, inserted: 522159 | 1.91 min
+
+
+2026-11-26 17:04:03 | ERROR | het_dynamics.cas_not_com_meters               | DatabaseError: ORA-00904: "FUNC_GET_SOATO_FROM_AREA_ID": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | 0.0 min
+
+
+2026-11-26 17:04:56 | INFO  | het_dynamics.cas_not_com_meters               | total: 62012, existing: 0, inserted: 62012 | 0.52 min
+
+
+2026-11-26 17:21:03 | INFO  | het_dynamics.cas_relay_status_statistics      | total: 356891, existing: 0, inserted: 356891 | 1.01 min
+
+
+2026-11-26 18:16:44 | ERROR | het_dynamics.cas_daily_data_report            | SyntaxError: ОШИБКА:  INSERT содержит больше выражений, чем целевых столбцов
+LINE 5: ...3',0,0,103,69,0,0,'26.11.2026','2026-11-26'::date,'2026-11-2...
+                                                             ^
+ | 0.37 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-26 18:18:33 | ERROR | het_dynamics.cas_daily_data_report            | SyntaxError: ОШИБКА:  INSERT содержит больше выражений, чем целевых столбцов
+LINE 5: ...4407,4025,808,802,'26.11.2026','2026-11-26'::date,'2026-11-2...
+                                                             ^
+ | 0.42 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-26 18:20:21 | INFO  | het_dynamics.cas_daily_data_report            | total: 247, existing: 0, inserted: 247 | 0.39 min
+------------------------------------------------------------------------------------------------------------------------

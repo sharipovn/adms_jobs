@@ -1,0 +1,84 @@
+2026-11-29 09:49:58 | INFO  | process_schedule_tick                         | auto queued: AREA_INFORMATION
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 09:50:08 | INFO  | process_run_requests                          | #87 AREA_INFORMATION | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 09:50:27 | INFO  | het_dynamics.cas_area_information_report      | total: 174064, existing: 0, inserted: 174064 | 0.31 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:00:58 | INFO  | process_schedule_tick                         | auto queued: BALANCE_METER_CALCULATING_REPORT, BALANCE_METERING_DEVICES_REPORT, BILLING_CAS_MISMATCH, CAS_DAILY_DATA_REPORT, CASDA_BOR_BILINGDA_YOQ, COMMISSIONING_STATUS_LAST_3DAYS, DIRECT_METER_REPORT, DUBLICATE_ASKUE_METERS, HET_BILLING_CUSTOMER_OTKL, NO_METER_DATA_REPORT, NOT_COM_METERS, ONLINE_DEVICE_MONITORING_REPORT, RELAY_STATUS_STATISTICS, TR_LOAD_PROFILE_REPORT
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:01:08 | INFO  | process_run_requests                          | #88 BALANCE_METER_CALCULATING_REPORT | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:02:56 | INFO  | het_dynamics.cas_balance_meter_calculating_report | total: 174065, existing: 0, inserted: 174065 | 1.8 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:02:58 | INFO  | process_run_requests                          | #89 BALANCE_METERING_DEVICES_REPORT | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:03:40 | INFO  | het_dynamics.cas_balance_metering_devices_report | total: 105329, existing: 0, inserted: 105329 | 0.7 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:03:48 | INFO  | process_run_requests                          | #90 BILLING_CAS_MISMATCH | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:06:29 | INFO  | het_dynamics.v_billing_cas_mismatch           | total: 122496, existing: 0, inserted: 122496 | 2.68 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:06:38 | INFO  | process_run_requests                          | #91 CAS_DAILY_DATA_REPORT | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:07:21 | INFO  | het_dynamics.cas_daily_data_report            | total: 245, existing: 0, inserted: 245 | 0.72 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:07:28 | INFO  | process_run_requests                          | #92 CASDA_BOR_BILINGDA_YOQ | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:07:57 | INFO  | het_dynamics.v_casda_bor_bilingda_yoq         | total: 29619, existing: 0, inserted: 29619 | 0.48 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:07:58 | INFO  | process_run_requests                          | #93 COMMISSIONING_STATUS_LAST_3DAYS | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:08:52 | INFO  | het_dynamics.cas_commissioning_status_last_3days | total: 174065, existing: 0, inserted: 174065 | 0.9 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:08:58 | INFO  | process_run_requests                          | #94 DIRECT_METER_REPORT | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:09:01 | INFO  | het_dynamics.cas_direct_meter_report          | total: 15061, existing: 0, inserted: 15061 | 0.05 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:09:08 | INFO  | process_run_requests                          | #95 DUBLICATE_ASKUE_METERS | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:10:48 | INFO  | het_dynamics.v_dublicate_askue_meters         | total: 12751, existing: 0, inserted: 12751 | 1.66 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:10:58 | INFO  | process_run_requests                          | #96 HET_BILLING_CUSTOMER_OTKL | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:11:21 | INFO  | het_dynamics.het_billing_customer_otkl        | total: 111065, existing: 0, inserted: 111065 | 0.38 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:11:28 | INFO  | process_run_requests                          | #97 NO_METER_DATA_REPORT | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:13:30 | INFO  | het_dynamics.cas_no_meter_data_report         | total: 544476, existing: 0, inserted: 544476 | 2.04 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:13:38 | INFO  | process_run_requests                          | #98 NOT_COM_METERS | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:14:49 | INFO  | het_dynamics.cas_not_com_meters               | total: 60408, existing: 0, inserted: 60408 | 1.18 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:14:58 | INFO  | process_run_requests                          | #99 ONLINE_DEVICE_MONITORING_REPORT | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:15:15 | INFO  | het_dynamics.cas_online_device_monitoring_report | total: 108232, existing: 0, inserted: 108232 | 0.28 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:15:18 | INFO  | process_run_requests                          | #100 RELAY_STATUS_STATISTICS | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:16:50 | INFO  | het_dynamics.cas_relay_status_statistics      | total: 425964, existing: 0, inserted: 425964 | 1.54 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:16:58 | INFO  | process_run_requests                          | #101 TR_LOAD_PROFILE_REPORT | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 13:17:27 | INFO  | het_dynamics.cas_tr_load_profile_report       | total: 174065, existing: 0, inserted: 174065 | 0.47 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 22:03:48 | INFO  | process_run_requests                          | #102 BALANCE_METERING_DEVICES_REPORT | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 22:03:57 | ERROR | het_dynamics.cas_balance_metering_devices_report | UndefinedColumn: ОШИБКА:  столбец "soato" в таблице "cas_balance_metering_devices_report" не существует
+LINE 3:     soato, balance_meter, freeze_date, customer_type,
+            ^
+ | 0.15 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 22:04:15 | INFO  | process_run_requests                          | #103 BALANCE_METERING_DEVICES_REPORT | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 22:04:32 | INFO  | het_dynamics.cas_balance_metering_devices_report | total: 104848, existing: 0, inserted: 104848 | 0.29 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 22:09:16 | INFO  | process_run_requests                          | #104 BALANCE_METERING_DEVICES_REPORT | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 22:09:16 | ERROR | het_dynamics.cas_balance_metering_devices_report | DatabaseError: ORA-00936: missing expression
+Help: https://docs.oracle.com/error-help/db/ora-00936/ | 0.0 min
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 22:10:35 | INFO  | process_run_requests                          | #105 BALANCE_METERING_DEVICES_REPORT | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-11-29 22:11:11 | INFO  | het_dynamics.cas_balance_metering_devices_report | total: 105330, existing: 0, inserted: 105330 | 0.59 min
+------------------------------------------------------------------------------------------------------------------------

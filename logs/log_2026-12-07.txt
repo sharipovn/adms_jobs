@@ -1,0 +1,10 @@
+2026-12-07 08:38:31 | ERROR | process_run_requests                          | claim: HTTPError: 500 Server Error: Internal Server Error for url: http://127.0.0.1:8000/api/sources/run-requests/claim/
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 08:39:01 | ERROR | process_schedule_tick                         | tick: HTTPError: 500 Server Error: Internal Server Error for url: http://127.0.0.1:8000/api/sources/run-requests/schedule-tick/
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 09:49:01 | INFO  | process_schedule_tick                         | auto queued: AREA_INFORMATION
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 09:49:11 | INFO  | process_run_requests                          | #383 AREA_INFORMATION | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 09:49:32 | INFO  | het_dynamics.cas_area_information_report      | total: 174880, existing: 0, inserted: 174880 | 0.36 min
+------------------------------------------------------------------------------------------------------------------------
