@@ -5,10 +5,10 @@ import os
 import oracledb
 import psycopg2
 import requests
-from datetime import date, datetime
-from psycopg2.extras import execute_values
+from datetime import date, datetime, timedelta, timezone
+from psycopg2.extras import execute_values, Json
+import queries
 import vars
-from report_queries import create_certain_day_pq
 LOG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'logs')
 
 
@@ -35,6 +35,7 @@ def measure_time(func):
 
 
 SUCCESS_MESSAGE = 'success'
+WEATHER_TICK_GRACE_SECONDS = 5
 
 
 def _error(e):
@@ -102,7 +103,7 @@ def write_log(function_name, message, level='INFO'):
 
 
 
-def pg_insert(table, insert_query, rows, operation_date=None):
+def pg_insert(table, insert_query, rows, operation_date=None, can_be_many_per_day=False):
     try:
         operation_date = datetime.strptime(operation_date, '%d.%m.%Y').date() if operation_date else date.today()
     except ValueError as e:
@@ -121,7 +122,7 @@ def pg_insert(table, insert_query, rows, operation_date=None):
         with conn, conn.cursor() as cur:
             cur.execute(f'SELECT count(*) FROM {table} WHERE operation_date = %s', (operation_date,))
             existing = cur.fetchone()[0]
-            if not existing:
+            if not existing or can_be_many_per_day:
                 for i in range(0, len(values), 1000):
                     chunk = values[i:i + 1000]
                     execute_values(cur, insert_query, chunk, page_size=len(chunk))
@@ -131,9 +132,9 @@ def pg_insert(table, insert_query, rows, operation_date=None):
         return None, 0, _error(e)
     finally:
         conn.close()
-        
-        
-        
+
+
+
 def write_history(source_name, success, message, last_execution_time):
     try:
         response = requests.post(
@@ -204,12 +205,90 @@ def retrieve_import(oracle_query, table, insert_query, operation_date=None):
     minutes = round((time.perf_counter() - start) / 60, 2)
     write_log(table, f'{message} | {minutes} min', 'INFO' if success else 'ERROR')
     return result, success, message
-        
-        
+
+
 def run_task(source_name, oracle_query, table, insert_query, operation_date=None):
     started_at = datetime.now().astimezone()
     start = time.perf_counter()
     result, success, message = retrieve_import(oracle_query, table, insert_query, operation_date)
+    minutes = round((time.perf_counter() - start) / 60, 2)
+
+    _, history_success, history_message = write_history(source_name, success, f'{message} | {minutes} min', started_at)
+    if not history_success:
+        write_log(table, f'history: {history_message}', 'ERROR')
+
+    return result, success, message
+
+
+def retrieve_import_many(oracle_query, table, insert_query, operation_date=None):
+    start = time.perf_counter()
+    result = None
+    rows, success, message = oracle_select(oracle_query)
+    if success:
+        result, success, message = pg_insert(table, insert_query, rows, operation_date, can_be_many_per_day=True)
+    minutes = round((time.perf_counter() - start) / 60, 2)
+    write_log(table, f'{message} | {minutes} min', 'INFO' if success else 'ERROR')
+    return result, success, message
+
+
+def run_task_many(source_name, oracle_query, table, insert_query, operation_date=None):
+    started_at = datetime.now().astimezone()
+    start = time.perf_counter()
+    result, success, message = retrieve_import_many(oracle_query, table, insert_query, operation_date)
+    minutes = round((time.perf_counter() - start) / 60, 2)
+
+    _, history_success, history_message = write_history(source_name, success, f'{message} | {minutes} min', started_at)
+    if not history_success:
+        write_log(table, f'history: {history_message}', 'ERROR')
+
+    return result, success, message
+
+
+def get_timescale_connection():
+    try:
+        conn = psycopg2.connect(**vars.TIMESCALE_PARAMS)
+        return conn, 1, SUCCESS_MESSAGE
+    except Exception as e:
+        return None, 0, _error(e)
+
+
+def timescale_select_chunks(query, keys, chunk_size=1000):
+    conn, success, message = get_timescale_connection()
+    if not success:
+        return None, 0, message
+    try:
+        rows = []
+        with conn.cursor() as cur:
+            for i in range(0, len(keys), chunk_size):
+                cur.execute(query, (keys[i:i + chunk_size],))
+                rows.extend(cur.fetchall())
+        return rows, 1, SUCCESS_MESSAGE
+    except Exception as e:
+        return None, 0, _error(e)
+    finally:
+        conn.close()
+
+
+def retrieve_meter_load_profile(meters_query, source_query, table, insert_query, operation_date=None):
+    start = time.perf_counter()
+    result = None
+    meters, success, message = pg_select(meters_query)
+    if success:
+        meter_list = list(dict.fromkeys(row[0] for row in meters))
+        rows, success, message = timescale_select_chunks(source_query, meter_list)
+        if success:
+            rows = list({(row[0], row[1]): row for row in rows}.values())
+            result, success, message = pg_insert(table, insert_query, rows, operation_date, can_be_many_per_day=True)
+            message = f'meters: {len(meter_list)}, {message}'
+    minutes = round((time.perf_counter() - start) / 60, 2)
+    write_log(table, f'{message} | {minutes} min', 'INFO' if success else 'ERROR')
+    return result, success, message
+
+
+def run_meter_load_profile_task(source_name, meters_query, source_query, table, insert_query, operation_date=None):
+    started_at = datetime.now().astimezone()
+    start = time.perf_counter()
+    result, success, message = retrieve_meter_load_profile(meters_query, source_query, table, insert_query, operation_date)
     minutes = round((time.perf_counter() - start) / 60, 2)
 
     _, history_success, history_message = write_history(source_name, success, f'{message} | {minutes} min', started_at)
@@ -243,30 +322,241 @@ def run_task_pg(source_name, pg_query, table, insert_query, operation_date=None)
     return result, success, message
 
 
-def retrieve_import_cas_pq(table, insert_query, pq_date, template=None, **table_days):
-    start = time.perf_counter()
-    result = None
+def _unix_time(value):
+    return datetime.fromtimestamp(value, tz=timezone.utc) if value is not None else None
+
+
+def fetch_current_weather(url, lat, lon):
     try:
-        query = create_certain_day_pq(pq_date, template, **table_days)
-    except ValueError as e:
-        query, success, message = None, 0, _error(e)
-    if query:
-        rows, success, message = pg_select(query)
-        if success:
-            result, success, message = pg_insert(table, insert_query, rows, pq_date)
+        response = requests.get(
+            url,
+            params={'lat': lat, 'lon': lon, 'units': 'metric', 'lang': 'ru', 'appid': vars.OPENWEATHER_API_KEY},
+            timeout=30,
+        )
+    except Exception as e:
+        return (None, None), 0, _error(e)
+    if response.status_code != 200:
+        return (response.status_code, None), 0, f'error: openweather {response.status_code} {response.text[:300]}'
+    try:
+        return (response.status_code, response.json()), 1, SUCCESS_MESSAGE
+    except Exception as e:
+        return (response.status_code, None), 0, _error(e)
+
+
+def weather_history_row(area_id, city_name, lat, lon, payload):
+    if isinstance(payload.get('data'), list):
+        data = payload.get('data') or []
+        if not data:
+            return None
+        current = data[0]
+        main, sun, wind = current, current, current
+        clouds = current.get('clouds')
+        wind_speed, wind_deg, wind_gust = current.get('wind_speed'), current.get('wind_deg'), current.get('wind_gust')
+        dew_point, uvi, alerts = current.get('dew_point'), current.get('uvi'), current.get('alerts')
+    elif isinstance(payload.get('main'), dict):
+        current = payload
+        main, sun, wind = payload['main'], payload.get('sys') or {}, payload.get('wind') or {}
+        clouds = (payload.get('clouds') or {}).get('all')
+        wind_speed, wind_deg, wind_gust = wind.get('speed'), wind.get('deg'), wind.get('gust')
+        dew_point, uvi, alerts = None, None, None
+    else:
+        return None
+    condition = (current.get('weather') or [{}])[0]
+    now = datetime.now().astimezone()
+    return (
+        area_id, city_name or None, lat, lon,
+        _unix_time(current.get('dt')), _unix_time(sun.get('sunrise')), _unix_time(sun.get('sunset')),
+        main.get('temp'), main.get('feels_like'), main.get('pressure'), main.get('humidity'),
+        dew_point, uvi, clouds, current.get('visibility'),
+        wind_speed, wind_deg, wind_gust,
+        (current.get('rain') or {}).get('1h'), (current.get('snow') or {}).get('1h'),
+        condition.get('id'), condition.get('main'), condition.get('description'), condition.get('icon'),
+        Json(alerts) if alerts is not None else None, Json(payload),
+        now, now,
+    )
+
+
+def weather_available(daily_limit, leftover, last_run_date, today):
+    return leftover if last_run_date == today and leftover is not None else daily_limit
+
+
+def weather_threshold(interval_minutes):
+    return datetime.now().astimezone() - timedelta(minutes=interval_minutes, seconds=-WEATHER_TICK_GRACE_SECONDS)
+
+
+def send_weather_request(cur, config, area_id, city_name, lat, lon, insert_query):
+    config_id, url, daily_limit = config[0], config[1], config[2]
+    now_local = datetime.now().astimezone()
+    available = weather_available(daily_limit, config[6], config[7], now_local.date())
+    if available <= 0:
+        return None, 0, 'error: daily limit reached, leftover: 0', None
+    (status_code, payload), success, message = fetch_current_weather(url, lat, lon)
+    cur.execute(
+        queries.PG_WEATHER_API_CONFIG_UPDATE,
+        (available - 1, now_local.date(), now_local.time().replace(microsecond=0, tzinfo=None), status_code, config_id),
+    )
+    cur.execute(queries.PG_WEATHER_API_CONFIG_HISTORY_INSERT, (config_id,))
+    row = weather_history_row(area_id, city_name, lat, lon, payload) if success else None
+    if success and row is None:
+        success, message = 0, 'error: openweather response has no data'
+    if row is None:
+        return None, 0, f'{message} | leftover: {available - 1}', available - 1
+    cur.execute(insert_query, row)
+    return cur.rowcount, 1, f'inserted: {cur.rowcount}, temp: {row[7]}, status: {status_code}, leftover: {available - 1}', available - 1
+
+
+def retrieve_weather(config_query, table, insert_query):
+    start = time.perf_counter()
+    result, success, message, skipped = None, 0, None, False
+    conn, conn_success, conn_message = get_pg_connection()
+    if not conn_success:
+        message = conn_message
+    else:
+        try:
+            with conn, conn.cursor() as cur:
+                cur.execute(config_query)
+                config = cur.fetchone()
+                if config is None:
+                    message = 'error: active weather api config not found'
+                else:
+                    lat, lon, city_name, interval_minutes = config[3], config[4], config[5], config[8]
+                    cur.execute(queries.PG_WEATHER_LATEST_POINT, (lat, lon))
+                    latest = cur.fetchone()
+                    if latest and latest[0] and latest[0] > weather_threshold(interval_minutes):
+                        success, skipped = 1, True
+                        message = f'skipped: last weather {latest[0].astimezone():%H:%M} is newer than {interval_minutes} min'
+                    elif not vars.OPENWEATHER_API_KEY:
+                        message = 'error: OPENWEATHER_API_KEY is empty'
+                    else:
+                        result, success, message, _ = send_weather_request(cur, config, None, city_name, lat, lon, insert_query)
+        except Exception as e:
+            result, success, message = None, 0, _error(e)
+        finally:
+            conn.close()
     minutes = round((time.perf_counter() - start) / 60, 2)
-    write_log(table, f'{pq_date} | {message} | {minutes} min', 'INFO' if success else 'ERROR')
+    if not skipped:
+        write_log(table, f'{message} | {minutes} min', 'INFO' if success else 'ERROR')
+    return result, success, message, skipped
+
+
+def retrieve_area_weather(config_query, points_query, table, insert_query):
+    start = time.perf_counter()
+    result, success, message, skipped = None, 0, None, False
+    configs, config_success, config_message = pg_select(config_query)
+    points, points_success, points_message = pg_select(points_query)
+    latest_rows, latest_success, latest_message = pg_select(queries.PG_WEATHER_AREAS_LATEST)
+    if not (config_success and points_success and latest_success):
+        message = config_message if not config_success else points_message if not points_success else latest_message
+    elif not configs:
+        message = 'error: active weather api config not found'
+    else:
+        latest = {int(area_id): update_time for area_id, update_time in latest_rows}
+        threshold = weather_threshold(configs[0][8])
+        stale = [(area_id, lat, lon) for area_id, lat, lon in points if latest.get(int(area_id)) is None or latest[int(area_id)] <= threshold]
+        stale.sort(key=lambda p: latest.get(int(p[0])) or datetime.min.replace(tzinfo=timezone.utc))
+        if not stale:
+            success, skipped = 1, True
+            message = f'skipped: all {len(points)} areas are fresh'
+        elif not vars.OPENWEATHER_API_KEY:
+            message = 'error: OPENWEATHER_API_KEY is empty'
+        else:
+            sent, inserted, failed, leftover, stop = 0, 0, [], None, None
+            conn, conn_success, conn_message = get_pg_connection()
+            if not conn_success:
+                message = conn_message
+            else:
+                try:
+                    for area_id, lat, lon in stale:
+                        if sent:
+                            time.sleep(vars.OPENWEATHER_REQUEST_DELAY_SECONDS)
+                        with conn, conn.cursor() as cur:
+                            cur.execute(config_query)
+                            config = cur.fetchone()
+                            if config is None:
+                                stop = 'error: active weather api config not found'
+                                break
+                            cur.execute(queries.PG_WEATHER_AREA_LATEST, (area_id,))
+                            area_latest = cur.fetchone()
+                            if area_latest and area_latest[0] and area_latest[0] > weather_threshold(config[8]):
+                                continue
+                            row_result, row_success, row_message, row_leftover = send_weather_request(cur, config, area_id, None, lat, lon, insert_query)
+                        if row_leftover is None:
+                            stop = row_message
+                            break
+                        sent += 1
+                        leftover = row_leftover
+                        if row_success:
+                            inserted += row_result
+                        else:
+                            failed.append(f'{area_id}: {row_message}')
+                            write_log(table, f'{area_id}: {row_message}', 'ERROR')
+                except Exception as e:
+                    stop = _error(e)
+                finally:
+                    conn.close()
+                result = inserted
+                success = 1 if inserted or (not failed and not stop) else 0
+                message = f'total: {len(points)}, stale: {len(stale)}, sent: {sent}, inserted: {inserted}, failed: {len(failed)}, leftover: {leftover}'
+                if stop:
+                    message = f'{message} | {stop}'
+                if failed:
+                    message = f'{message} | {"; ".join(failed)[:500]}'
+    minutes = round((time.perf_counter() - start) / 60, 2)
+    if not skipped:
+        write_log(table, f'{message} | {minutes} min', 'INFO' if success else 'ERROR')
+    return result, success, message, skipped
+
+
+def run_weather_task(source_name, config_query, table, insert_query):
+    started_at = datetime.now().astimezone()
+    start = time.perf_counter()
+    result, success, message, _ = retrieve_weather(config_query, table, insert_query)
+    minutes = round((time.perf_counter() - start) / 60, 2)
+
+    _, history_success, history_message = write_history(source_name, success, f'{message} | {minutes} min', started_at)
+    if not history_success:
+        write_log(table, f'history: {history_message}', 'ERROR')
+
     return result, success, message
 
 
-def run_task_cas_pq(source_name, table, insert_query, pq_date=None, template=None, **table_days):
-    pq_date = pq_date or datetime.now().strftime('%d.%m.%Y')
+def tick_weather_task(source_name, config_query, table, insert_query):
     started_at = datetime.now().astimezone()
     start = time.perf_counter()
-    result, success, message = retrieve_import_cas_pq(table, insert_query, pq_date, template, **table_days)
+    result, success, message, skipped = retrieve_weather(config_query, table, insert_query)
+    if skipped:
+        return result, success, message
     minutes = round((time.perf_counter() - start) / 60, 2)
 
-    _, history_success, history_message = write_history(source_name, success, f'{pq_date} | {message} | {minutes} min', started_at)
+    _, history_success, history_message = write_history(source_name, success, f'{message} | {minutes} min', started_at)
+    if not history_success:
+        write_log(table, f'history: {history_message}', 'ERROR')
+
+    return result, success, message
+
+
+def run_area_weather_task(source_name, config_query, points_query, table, insert_query):
+    started_at = datetime.now().astimezone()
+    start = time.perf_counter()
+    result, success, message, _ = retrieve_area_weather(config_query, points_query, table, insert_query)
+    minutes = round((time.perf_counter() - start) / 60, 2)
+
+    _, history_success, history_message = write_history(source_name, success, f'{message} | {minutes} min', started_at)
+    if not history_success:
+        write_log(table, f'history: {history_message}', 'ERROR')
+
+    return result, success, message
+
+
+def tick_area_weather_task(source_name, config_query, points_query, table, insert_query):
+    started_at = datetime.now().astimezone()
+    start = time.perf_counter()
+    result, success, message, skipped = retrieve_area_weather(config_query, points_query, table, insert_query)
+    if skipped:
+        return result, success, message
+    minutes = round((time.perf_counter() - start) / 60, 2)
+
+    _, history_success, history_message = write_history(source_name, success, f'{message} | {minutes} min', started_at)
     if not history_success:
         write_log(table, f'history: {history_message}', 'ERROR')
 

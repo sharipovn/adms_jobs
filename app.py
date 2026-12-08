@@ -1,11 +1,14 @@
+from datetime import datetime
+
 from apscheduler.schedulers.background import BackgroundScheduler
 from flask import Flask, jsonify
 
 import vars
-from runner import process_run_requests, process_schedule_tick
+from runner import process_run_requests, process_schedule_tick, process_weather_tick, process_weather_areas_tick
 
 RUN_POLL_SECONDS = 10
 SCHEDULE_TICK_SECONDS = 60
+WEATHER_TICK_SECONDS = 60
 
 app = Flask(__name__)
 
@@ -32,6 +35,24 @@ def start_scheduler():
         id='process_schedule_tick',
         max_instances=1,
         coalesce=True,
+    )
+    scheduler.add_job(
+        process_weather_tick,
+        'interval',
+        seconds=WEATHER_TICK_SECONDS,
+        next_run_time=datetime.now(),
+        id='process_weather_tick',
+        max_instances=1,
+        coalesce=True,
+    )
+    scheduler.add_job(
+        process_weather_areas_tick,
+        'interval',
+        seconds=WEATHER_TICK_SECONDS,
+        id='process_weather_areas_tick',
+        max_instances=1,
+        coalesce=True,
+        next_run_time=datetime.now(),
     )
     scheduler.start()
     return scheduler

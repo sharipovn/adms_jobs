@@ -8,3 +8,153 @@
 ------------------------------------------------------------------------------------------------------------------------
 2026-12-07 09:49:32 | INFO  | het_dynamics.cas_area_information_report      | total: 174880, existing: 0, inserted: 174880 | 0.36 min
 ------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:29:45 | INFO  | process_weather_hourly                        | WEATHER | hourly
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:29:46 | ERROR | adms.weather_history                          | error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.02 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:29:46 | ERROR | adms.weather_history                          | history: HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8888/api/sources/record-run/
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:30:07 | INFO  | process_weather_hourly                        | WEATHER | hourly
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:30:08 | ERROR | adms.weather_history                          | error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.02 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:30:09 | ERROR | adms.weather_history                          | history: HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8000/api/sources/record-run/
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:30:25 | INFO  | process_weather_hourly                        | WEATHER | hourly
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:30:26 | ERROR | adms.weather_history                          | error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.02 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:30:27 | ERROR | adms.weather_history                          | history: HTTPError: 401 Client Error: Unauthorized for url: http://127.0.0.1:8888/api/sources/record-run/
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:30:36 | ERROR | process_run_requests                          | claim: HTTPError: 401 Client Error: Unauthorized for url: http://127.0.0.1:8888/api/sources/run-requests/claim/
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:31:17 | INFO  | process_weather_hourly                        | WEATHER | hourly
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:31:18 | ERROR | adms.weather_history                          | error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.02 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:31:18 | ERROR | adms.weather_history                          | history: HTTPError: 401 Client Error: Unauthorized for url: http://127.0.0.1:8888/api/sources/record-run/
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:31:27 | ERROR | process_run_requests                          | claim: HTTPError: 401 Client Error: Unauthorized for url: http://127.0.0.1:8888/api/sources/run-requests/claim/
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:32:17 | ERROR | process_schedule_tick                         | tick: HTTPError: 401 Client Error: Unauthorized for url: http://127.0.0.1:8888/api/sources/run-requests/schedule-tick/
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:33:18 | INFO  | process_weather_hourly                        | WEATHER | hourly
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:33:19 | ERROR | adms.weather_history                          | error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.02 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:33:19 | ERROR | adms.weather_history                          | history: HTTPError: 401 Client Error: Unauthorized for url: http://127.0.0.1:8888/api/sources/record-run/
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:33:28 | ERROR | process_run_requests                          | claim: HTTPError: 401 Client Error: Unauthorized for url: http://127.0.0.1:8888/api/sources/run-requests/claim/
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:34:18 | ERROR | process_schedule_tick                         | tick: HTTPError: 401 Client Error: Unauthorized for url: http://127.0.0.1:8888/api/sources/run-requests/schedule-tick/
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:36:08 | INFO  | process_run_requests                          | #1 WEATHER | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:36:09 | ERROR | adms.weather_history                          | error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.02 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:36:13 | INFO  | process_weather_hourly                        | WEATHER | hourly
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:36:14 | ERROR | adms.weather_history                          | error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.02 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:37:14 | INFO  | process_schedule_tick                         | auto queued: WEATHER
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:37:24 | INFO  | process_run_requests                          | #2 WEATHER | requested by AUTO
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:37:25 | ERROR | adms.weather_history                          | error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.02 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:41:24 | INFO  | process_run_requests                          | #3 WEATHER | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 16:41:25 | ERROR | adms.weather_history                          | error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.02 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 17:36:13 | INFO  | process_weather_hourly                        | WEATHER | hourly
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 17:36:14 | ERROR | adms.weather_history                          | error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.02 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 18:36:13 | INFO  | process_weather_hourly                        | WEATHER | hourly
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 18:36:25 | ERROR | adms.weather_history                          | error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.2 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 18:48:34 | INFO  | process_run_requests                          | #4 CAS_ALL_AREAS_INFORMATION | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 18:48:34 | ERROR | process_run_requests                          | #4 error: unknown task CAS_ALL_AREAS_INFORMATION
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 18:48:37 | INFO  | process_weather_hourly                        | WEATHER | hourly
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 18:48:38 | ERROR | adms.weather_history                          | 26000: error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 18:48:38 | ERROR | adms.weather_history                          | total: 1, inserted: 0, failed: 1 | 26000: error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.02 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 18:48:57 | INFO  | process_run_requests                          | #5 CAS_ALL_AREAS_INFORMATION | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 18:49:37 | INFO  | adms.cas_all_areas_information                | total: 193675, existing: 0, inserted: 193675 | 0.67 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 18:54:19 | ERROR | process_run_requests                          | claim: ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8888): Max retries exceeded with url: /api/sources/run-requests/claim/ (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8888): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 19:48:37 | INFO  | process_weather_hourly                        | WEATHER | hourly
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 19:48:53 | ERROR | adms.weather_history                          | 26000: error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 19:48:54 | ERROR | adms.weather_history                          | total: 1, inserted: 0, failed: 1 | 26000: error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.24 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 20:48:37 | INFO  | process_weather_hourly                        | WEATHER | hourly
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 20:48:52 | ERROR | adms.weather_history                          | 26000: error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 20:48:53 | ERROR | adms.weather_history                          | total: 1, inserted: 0, failed: 1 | 26000: error: openweather 401 {"cod":401, "message": "Please note that using One Call 4.0 requires a separate subscription to the One Call by Call plan. Learn more here https://openweathermap.org/price. If you have a valid subscription to the One Call by Call plan, but still receive this error, then please see https://openweathe | 0.24 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 21:48:37 | INFO  | process_weather_hourly                        | WEATHER | hourly
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 21:48:37 | ERROR | adms.weather_history                          | UndefinedTable: ОШИБКА:  отношение "adms.area_locations" не существует
+LINE 3: FROM adms.area_locations
+             ^
+ | 0.01 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 21:59:03 | ERROR | adms.weather_history                          | UndefinedColumn: ОШИБКА:  столбец "request_interval_minutes" не существует
+LINE 3:        current_leftover_limit, last_run_date, request_interv...
+                                                      ^
+ | 0.0 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 22:26:40 | INFO  | adms.weather_history                          | inserted: 1, temp: 3.63, status: 200, leftover: 994 | 0.02 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 22:27:40 | INFO  | process_run_requests                          | #6 WEATHER | requested by admin — Nuriddin Sharipov
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:21 | ERROR | adms.weather_history                          | 60000000: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 992
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:23 | ERROR | adms.weather_history                          | 60000432: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 991
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:25 | ERROR | adms.weather_history                          | 60000433: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 990
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:27 | ERROR | adms.weather_history                          | 60000424: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 989
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:29 | ERROR | adms.weather_history                          | 60000425: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 988
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:31 | ERROR | adms.weather_history                          | 60000426: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 987
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:33 | ERROR | adms.weather_history                          | 60000427: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 986
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:35 | ERROR | adms.weather_history                          | 60000430: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 985
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:37 | ERROR | adms.weather_history                          | 60000428: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 984
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:39 | ERROR | adms.weather_history                          | 60000429: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 983
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:41 | ERROR | adms.weather_history                          | 180000006: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 982
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:43 | ERROR | adms.weather_history                          | 180000002: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 981
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:45 | ERROR | adms.weather_history                          | 180000007: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 980
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:47 | ERROR | adms.weather_history                          | 180000009: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 979
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:49 | ERROR | adms.weather_history                          | 180000010: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 978
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:51 | ERROR | adms.weather_history                          | 180000012: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 977
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:11:53 | ERROR | adms.weather_history                          | 180000013: error: openweather 401 {"cod":401, "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info."} | leftover: 976
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:20:22 | INFO  | adms.weather_history                          | total: 234, stale: 234, sent: 234, inserted: 234, failed: 0, leftover: 742 | 8.18 min
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:20:22 | ERROR | adms.weather_history                          | history: HTTPError: 404 Client Error: Not Found for url: http://127.0.0.1:8888/api/sources/record-run/
+------------------------------------------------------------------------------------------------------------------------
+2026-12-07 23:28:13 | INFO  | adms.weather_history                          | inserted: 1, temp: 3.59, status: 200, leftover: 741 | 0.03 min
+------------------------------------------------------------------------------------------------------------------------
