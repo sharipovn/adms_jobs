@@ -5,6 +5,7 @@ import os
 import oracledb
 import psycopg2
 import requests
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from psycopg2.extras import execute_values, Json
 import queries
@@ -554,6 +555,225 @@ def tick_area_weather_task(source_name, config_query, points_query, table, inser
     result, success, message, skipped = retrieve_area_weather(config_query, points_query, table, insert_query)
     if skipped:
         return result, success, message
+    minutes = round((time.perf_counter() - start) / 60, 2)
+
+    _, history_success, history_message = write_history(source_name, success, f'{message} | {minutes} min', started_at)
+    if not history_success:
+        write_log(table, f'history: {history_message}', 'ERROR')
+
+    return result, success, message
+
+
+def radiomer_get(params):
+    try:
+        response = requests.get(
+            vars.RADIOMER_URL,
+            params=params,
+            auth=(vars.RADIOMER_USER, vars.RADIOMER_PASSWORD),
+            timeout=60,
+        )
+        response.raise_for_status()
+        return (response.json() or {}).get('elect') or [], 1, SUCCESS_MESSAGE
+    except Exception as e:
+        return None, 0, f'{params}: {_error(e)}'
+
+
+def radiomer_name(item):
+    return item.get('regionName') or item.get('name')
+
+
+def radiomer_row(level, parent, item):
+    return (
+        level,
+        parent.get('id'), radiomer_name(parent),
+        item.get('id'), radiomer_name(item),
+        item.get('meterTotal'), item.get('dayActiveTotal'), item.get('monthActiveTotal'),
+        item.get('status'), item.get('online'), item.get('modems'), item.get('size'),
+    )
+
+
+def radiomer_collect():
+    rows = []
+    countries, success, message = radiomer_get({'Region': 'null', 'parentId': 0})
+    if not success:
+        return None, 0, message
+    for country in countries:
+        regions, success, message = radiomer_get({'Region': 'null', 'parentId': country.get('id')})
+        if not success:
+            return None, 0, message
+        for region in regions:
+            rows.append(radiomer_row('REGION', country, region))
+            districts, success, message = radiomer_get({'Region': 'null', 'parentId': region.get('id')})
+            if not success:
+                return None, 0, message
+            for district in districts:
+                rows.append(radiomer_row('DISTRICT', region, district))
+                objects, success, message = radiomer_get({'District': 'null', 'parentId': district.get('id')})
+                if not success:
+                    return None, 0, message
+                for obj in objects:
+                    rows.append(radiomer_row('OBJECT', district, obj))
+    return rows, 1, SUCCESS_MESSAGE
+
+
+def retrieve_radiomer_tree(table, insert_query, operation_date=None, can_be_many_per_day=False):
+    start = time.perf_counter()
+    result = None
+    rows, success, message = radiomer_collect()
+    if success:
+        result, success, message = pg_insert(table, insert_query, rows, operation_date, can_be_many_per_day)
+    minutes = round((time.perf_counter() - start) / 60, 2)
+    write_log(table, f'{message} | {minutes} min', 'INFO' if success else 'ERROR')
+    return result, success, message
+
+
+def run_radiomer_tree_task(source_name, table, insert_query, operation_date=None):
+    started_at = datetime.now().astimezone()
+    start = time.perf_counter()
+    result, success, message = retrieve_radiomer_tree(table, insert_query, operation_date)
+    minutes = round((time.perf_counter() - start) / 60, 2)
+
+    _, history_success, history_message = write_history(source_name, success, f'{message} | {minutes} min', started_at)
+    if not history_success:
+        write_log(table, f'history: {history_message}', 'ERROR')
+
+    return result, success, message
+
+
+def run_radiomer_tree_task_many(source_name, table, insert_query, operation_date=None):
+    started_at = datetime.now().astimezone()
+    start = time.perf_counter()
+    result, success, message = retrieve_radiomer_tree(table, insert_query, operation_date, can_be_many_per_day=True)
+    minutes = round((time.perf_counter() - start) / 60, 2)
+
+    _, history_success, history_message = write_history(source_name, success, f'{message} | {minutes} min', started_at)
+    if not history_success:
+        write_log(table, f'history: {history_message}', 'ERROR')
+
+    return result, success, message
+
+
+RADIOMER_INFO_WORKERS = 10
+
+
+def radiomer_time(value):
+    try:
+        return datetime.strptime(str(value), '%Y%m%d%H%M%S') if value else None
+    except ValueError:
+        return None
+
+
+def radiomer_meters():
+    meters = {}
+    countries, success, message = radiomer_get({'Region': 'null', 'parentId': 0})
+    if not success:
+        return None, 0, message
+    for country in countries:
+        regions, success, message = radiomer_get({'Region': 'null', 'parentId': country.get('id')})
+        if not success:
+            return None, 0, message
+        for region in regions:
+            districts, success, message = radiomer_get({'Region': 'null', 'parentId': region.get('id')})
+            if not success:
+                return None, 0, message
+            for district in districts:
+                objects, success, message = radiomer_get({'District': 'null', 'parentId': district.get('id')})
+                if not success:
+                    return None, 0, message
+                for obj in objects:
+                    for meter in obj.get('meterItems') or []:
+                        if meter.get('id') is not None and meter['id'] not in meters:
+                            meters[meter['id']] = obj
+    return meters, 1, SUCCESS_MESSAGE
+
+
+def radiomer_meter_info_row(parent, info):
+    meter_type = info.get('type') or {}
+    type_text = meter_type.get('text')
+    tarifs = info.get('tarifs')
+    return (
+        parent.get('id'), radiomer_name(parent),
+        info.get('id'), str(info['number']) if info.get('number') is not None else None, info.get('name'), info.get('description'), info.get('key'),
+        meter_type.get('id'), type_text.strip() if isinstance(type_text, str) else type_text,
+        info.get('uG'), info.get('iG'),
+        info.get('aAmper'), info.get('bAmper'), info.get('cAmper'),
+        info.get('aVolt'), info.get('bVolt'), info.get('cVolt'),
+        info.get('frequency'),
+        info.get('a_uu'), info.get('b_uu'), info.get('c_uu'),
+        info.get('a_ui'), info.get('b_ui'), info.get('c_ui'),
+        info.get('a_apower'), info.get('b_apower'), info.get('c_apower'),
+        info.get('a_rpower'), info.get('b_rpower'), info.get('c_rpower'),
+        info.get('a_spower'), info.get('b_spower'), info.get('c_spower'),
+        info.get('aPowerTotal'), info.get('rPowerTotal'),
+        info.get('wtotal'), info.get('qtotal'), info.get('nwtotal'), info.get('nqtotal'),
+        info.get('prevHalfW'),
+        info.get('firstWtotal'), info.get('firstQtotal'), info.get('firstNWtotal'), info.get('firstNQtotal'),
+        info.get('yesterdayWtotal'), info.get('yesterdayQtotal'), info.get('yesterdayNWtotal'), info.get('yesterdayNQtotal'),
+        info.get('onTimeCount'), info.get('sorting'), info.get('currentLimit'), info.get('temperature'), info.get('oilLevel'),
+        info.get('addStatus'), info.get('neatralStatus'), info.get('consumer'), info.get('visible'),
+        info.get('status'), info.get('alarm'), info.get('alarmText'),
+        radiomer_time(info.get('firstDayInt')), radiomer_time(info.get('yesterdayInt')),
+        radiomer_time(info.get('startTime')), radiomer_time(info.get('lastTime')),
+        Json(tarifs) if tarifs is not None else None,
+    )
+
+
+def radiomer_meter_info(meter_id):
+    items, success, message = radiomer_get({'Info': 'null', 'Id': meter_id})
+    if not success:
+        return None, 0, message
+    if not items:
+        return None, 0, f'{meter_id}: empty'
+    return items[0], 1, SUCCESS_MESSAGE
+
+
+def radiomer_meter_info_collect():
+    meters, success, message = radiomer_meters()
+    if not success:
+        return None, 0, message, None
+    rows, failed = [], []
+    with ThreadPoolExecutor(max_workers=RADIOMER_INFO_WORKERS) as executor:
+        results = executor.map(radiomer_meter_info, list(meters))
+        for (meter_id, parent), (info, info_success, info_message) in zip(meters.items(), results):
+            if info_success:
+                rows.append(radiomer_meter_info_row(parent, info))
+            else:
+                failed.append(info_message)
+    note = f'meters: {len(meters)}, failed: {len(failed)}'
+    if failed:
+        note = f'{note} | {"; ".join(failed)[:500]}'
+    return rows, 1, SUCCESS_MESSAGE, note
+
+
+def retrieve_radiomer_meter_info(table, insert_query, operation_date=None, can_be_many_per_day=False):
+    start = time.perf_counter()
+    result = None
+    rows, success, message, note = radiomer_meter_info_collect()
+    if success:
+        result, success, message = pg_insert(table, insert_query, rows, operation_date, can_be_many_per_day)
+        message = f'{note}, {message}'
+    minutes = round((time.perf_counter() - start) / 60, 2)
+    write_log(table, f'{message} | {minutes} min', 'INFO' if success else 'ERROR')
+    return result, success, message
+
+
+def run_radiomer_meter_info_task(source_name, table, insert_query, operation_date=None):
+    started_at = datetime.now().astimezone()
+    start = time.perf_counter()
+    result, success, message = retrieve_radiomer_meter_info(table, insert_query, operation_date)
+    minutes = round((time.perf_counter() - start) / 60, 2)
+
+    _, history_success, history_message = write_history(source_name, success, f'{message} | {minutes} min', started_at)
+    if not history_success:
+        write_log(table, f'history: {history_message}', 'ERROR')
+
+    return result, success, message
+
+
+def run_radiomer_meter_info_task_many(source_name, table, insert_query, operation_date=None):
+    started_at = datetime.now().astimezone()
+    start = time.perf_counter()
+    result, success, message = retrieve_radiomer_meter_info(table, insert_query, operation_date, can_be_many_per_day=True)
     minutes = round((time.perf_counter() - start) / 60, 2)
 
     _, history_success, history_message = write_history(source_name, success, f'{message} | {minutes} min', started_at)

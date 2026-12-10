@@ -302,3 +302,43 @@ ON CONFLICT (meter_no, freeze_date) DO UPDATE SET
     operation_date = EXCLUDED.operation_date,
     insert_time = EXCLUDED.insert_time
 """
+
+
+PG_RADIOMER_TREE_INSERT = """
+INSERT INTO adms.radiomer_tree (
+    level, parent_id, parent_name, item_id, item_name,
+    meter_total, day_active_total, month_active_total,
+    status, online, modems, size,
+    operation_date, insert_time
+) VALUES %s
+"""
+
+
+PG_RADIOMER_METER_INFO_INSERT = """
+INSERT INTO adms.radiomer_meter_info (
+    parent_id, parent_name,
+    meter_id, number, name, description, meter_key,
+    type_id, type_text, ug, ig,
+    a_amper, b_amper, c_amper,
+    a_volt, b_volt, c_volt,
+    frequency,
+    a_uu, b_uu, c_uu,
+    a_ui, b_ui, c_ui,
+    a_apower, b_apower, c_apower,
+    a_rpower, b_rpower, c_rpower,
+    a_spower, b_spower, c_spower,
+    a_power_total, r_power_total,
+    wtotal, qtotal, nwtotal, nqtotal,
+    prev_half_w,
+    first_wtotal, first_qtotal, first_nwtotal, first_nqtotal,
+    yesterday_wtotal, yesterday_qtotal, yesterday_nwtotal, yesterday_nqtotal,
+    on_time_count, sorting, current_limit, temperature, oil_level,
+    add_status, neatral_status, consumer, visible,
+    status, alarm, alarm_text,
+    first_day_time, yesterday_time,
+    start_time, last_time,
+    tarifs,
+    operation_date, insert_time
+) VALUES %s
+ON CONFLICT (number, last_time) DO NOTHING
+"""

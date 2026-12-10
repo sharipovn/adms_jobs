@@ -1,6 +1,6 @@
 import time
 
-from functions import run_task, run_task_many, run_meter_load_profile_task, run_weather_task, tick_weather_task, run_area_weather_task, tick_area_weather_task, claim_run_request, finish_run_request, schedule_tick, write_log, _error
+from functions import run_task, run_task_many, run_radiomer_tree_task, run_radiomer_tree_task_many, run_radiomer_meter_info_task, run_radiomer_meter_info_task_many, run_meter_load_profile_task, run_weather_task, tick_weather_task, run_area_weather_task, tick_area_weather_task, claim_run_request, finish_run_request, schedule_tick, write_log, _error
 from queries import *
 from vars import *
 
@@ -9,6 +9,8 @@ TASKS = {
     CAS_ALL_AREAS_INFORMATION_SOURCE_NAME: (run_task, OR_R_CAS_ALL_AREAS_INFORMATION, CAS_ALL_AREAS_INFORMATION_TARGET_TABLE, PG_CAS_ALL_AREAS_INFORMATION_INSERT),
     FEEDER_ON_OFF_STATUS_SOURCE_NAME: (run_task, OR_R_FEEDER_ON_OFF_STATUS, FEEDER_ON_OFF_STATUS_TARGET_TABLE, PG_FEEDER_ON_OFF_STATUS_INSERT),
     METER_LOAD_PROFILE_SOURCE_NAME: (run_meter_load_profile_task, PG_METER_LOAD_PROFILE_METERS, TS_R_METER_LOAD_PROFILE, METER_LOAD_PROFILE_TARGET_TABLE, PG_METER_LOAD_PROFILE_INSERT),
+    RADIOMER_TREE_SOURCE_NAME: (run_radiomer_tree_task, RADIOMER_TREE_TARGET_TABLE, PG_RADIOMER_TREE_INSERT),
+    RADIOMER_METER_INFO_SOURCE_NAME: (run_radiomer_meter_info_task, RADIOMER_METER_INFO_TARGET_TABLE, PG_RADIOMER_METER_INFO_INSERT),
     WEATHER_SOURCE_NAME: (run_weather_task, PG_WEATHER_API_CONFIG, WEATHER_TARGET_TABLE, PG_WEATHER_HISTORY_INSERT),
     WEATHER_AREAS_SOURCE_NAME: (run_area_weather_task, PG_WEATHER_API_CONFIG, PG_WEATHER_AREA_POINTS, WEATHER_TARGET_TABLE, PG_WEATHER_HISTORY_INSERT),
 }
@@ -44,6 +46,10 @@ def process_run_requests():
     runner, *args = task
     if runner is run_task and run.get('can_be_many_per_day'):
         runner = run_task_many
+    if runner is run_radiomer_tree_task and run.get('can_be_many_per_day'):
+        runner = run_radiomer_tree_task_many
+    if runner is run_radiomer_meter_info_task and run.get('can_be_many_per_day'):
+        runner = run_radiomer_meter_info_task_many
     start = time.perf_counter()
     try:
         _, task_success, task_message = runner(source_name, *args)
