@@ -235,6 +235,119 @@ INSERT INTO adms.feeder_on_off_status (
 """
 
 
+OR_R_TR_OFF_STATUS = """
+WITH area AS (
+    SELECT /*+ MATERIALIZE */ caa.AREA_ID, caa.FULL_AREA_ID,
+           count(CASE WHEN cac.NETWORK_STATUS = 0 THEN 1 ELSE NULL END) AS OFFLINE_CNT
+    FROM ami.C_AR_CONCENTRATOR cac
+    LEFT JOIN ami.C_AR_COMM_PNT cm ON cac.COMM_PNT_ID = cm.COMM_PNT_ID
+    LEFT JOIN ami.C_AR_AREA caa    ON cm.FULL_AREA_ID = caa.FULL_AREA_ID
+    WHERE cac.DEV_STATUS IN (2, 4, 3)
+    GROUP BY caa.AREA_ID, caa.FULL_AREA_ID
+    HAVING count(CASE WHEN cac.NETWORK_STATUS = 0 THEN 1 ELSE NULL END) > 0
+),
+meters AS (
+    SELECT mp.AREA_ID,
+           count(CASE WHEN mp.CONSUME_TYPE = 1 THEN 1 ELSE NULL END) AS Y,
+           count(CASE WHEN mp.CONSUME_TYPE = 6 THEN 1 ELSE NULL END) AS A,
+           count(*) - count(CASE WHEN mp.CONSUME_TYPE = 1 THEN 1 ELSE NULL END)
+                    - count(CASE WHEN mp.CONSUME_TYPE = 6 THEN 1 ELSE NULL END) AS B
+    FROM ami.c_ar_meter_pnt mp
+    WHERE mp.INSTALL_METER_NO IS NOT NULL
+      AND mp.AREA_ID IN (SELECT AREA_ID FROM area)
+    GROUP BY mp.AREA_ID
+)
+SELECT a.AREA_ID,
+       TO_NUMBER(REGEXP_SUBSTR(a.FULL_AREA_ID, '[^/]+', 1, 2)) AS PTES_ID,
+       TO_NUMBER(REGEXP_SUBSTR(a.FULL_AREA_ID, '[^/]+', 1, 3)) AS ESP_ID,
+       TO_NUMBER(REGEXP_SUBSTR(a.FULL_AREA_ID, '[^/]+', 1, 4)) AS SUB_ID,
+       TO_NUMBER(REGEXP_SUBSTR(a.FULL_AREA_ID, '[^/]+', 1, 5)) AS FEEDER_ID,
+       a.OFFLINE_CNT AS "Offline",
+       m.Y AS Y_offline, m.A AS A_offline, m.B AS B_offline
+FROM area a
+LEFT JOIN meters m ON a.AREA_ID = m.AREA_ID
+ORDER BY a.AREA_ID
+"""
+
+
+PG_TR_OFF_STATUS_INSERT = """
+INSERT INTO adms.tr_off_status (
+    area_id, ptes_id, esp_id, sub_id, feeder_id, offline,
+    ulgurji_offline, aholi_offline, balans_offline,
+    operation_date, insert_time
+) VALUES %s
+"""
+
+
+OR_R_TR_LOAD_PROFILE = """
+WITH lp AS (
+SELECT *
+FROM AMI.M_REPORT_TR_LOAD_PROFILE M
+    WHERE M.FREEZE_DATE >= TRUNC(SYSDATE) - 1
+  AND M.FREEZE_DATE < TRUNC(SYSDATE))
+SELECT
+    CAA.AREA_ID
+    , TO_NUMBER(REGEXP_SUBSTR(CAA.FULL_AREA_ID, '[^/]+', 1, 2)) AS PTES_ID
+    , TO_NUMBER(REGEXP_SUBSTR(CAA.FULL_AREA_ID, '[^/]+', 1, 3)) AS ESP_ID
+    , TO_NUMBER(REGEXP_SUBSTR(CAA.FULL_AREA_ID, '[^/]+', 1, 4)) AS SUB_ID
+    , TO_NUMBER(REGEXP_SUBSTR(CAA.FULL_AREA_ID, '[^/]+', 1, 5)) AS FEEDER_ID
+    , CAA.AREA_NAME tr_NAME
+    , DECODE(CAA.TR_TYPE, 1, 'customer', 2, 'esp', 3, 'no_owner', 4, 'virtual', NULL) AS TR_TYPE
+    , M.INSTALL_METER_NO BALANCE_METER
+    , COALESCE(C.aholi, 0) AS aholi
+    , COALESCE(C.ulgurji, 0) AS ulgurji
+    , COALESCE(C.balans, 0) AS balans
+    , COALESCE(ct.ct_mult, 1) * COALESCE(pt.pt_mult, 1) AS TOTAL_RATIO
+    ,lp.FREEZE_DATE,
+       lp.TR_POWER AS TR_POWER,
+       lp.POWER_FACTORY,
+       lp.POWER_FACTORY_A,
+       lp.POWER_FACTORY_B,
+       lp.POWER_FACTORY_C,
+       lp.TR_LOAD_PROFILE,
+       lp.AVG_CURRENT_L1,
+       lp.AVG_CURRENT_L2,
+       lp.AVG_CURRENT_L3,
+       lp.AVG_VOLTAGE_L1,
+       lp.AVG_VOLTAGE_L2,
+       lp.AVG_VOLTAGE_L3
+FROM
+    AMI.C_AR_AREA CAA
+LEFT JOIN AMI.C_AR_METER_PNT M ON CAA.AREA_ID = M.AREA_ID AND M.INSTALL_METER_NO IS NOT NULL AND M.IS_GM = 1
+LEFT JOIN AMI.c_ar_ct ct  ON ct.ct_id = M.RATE_CURRENT
+LEFT JOIN AMI.c_ar_pt pt  ON pt.pt_id = M.RATE_POWER
+LEFT JOIN lp  ON lp.tr_id = caa.AREA_ID
+LEFT JOIN (
+    SELECT
+        MP.AREA_ID
+        , count(CASE WHEN MP.CONSUME_TYPE = 6 THEN 1 ELSE NULL END) AS aholi
+        , count(CASE WHEN MP.CONSUME_TYPE = 1 THEN 1 ELSE NULL END) AS ulgurji
+        , count(CASE WHEN MP.CONSUME_TYPE NOT IN (1, 6) OR MP.CONSUME_TYPE IS NULL THEN 1 ELSE NULL END) AS balans
+    FROM
+        AMI.C_AR_METER_PNT MP
+    WHERE
+        MP.INSTALL_METER_NO IS NOT NULL
+    GROUP BY MP.AREA_ID
+) C ON CAA.AREA_ID = C.AREA_ID
+WHERE
+    CAA.AREA_TYPE_ID = 11
+"""
+
+
+PG_TR_LOAD_PROFILE_INSERT = """
+INSERT INTO adms.tr_load_profile (
+    area_id, ptes_id, esp_id, sub_id, feeder_id, tr_name, tr_type, balance_meter,
+    aholi, ulgurji, balans, total_ratio,
+    freeze_date, tr_power, power_factory,
+    power_factory_a, power_factory_b, power_factory_c,
+    tr_load_profile,
+    avg_current_l1, avg_current_l2, avg_current_l3,
+    avg_voltage_l1, avg_voltage_l2, avg_voltage_l3,
+    operation_date, insert_time
+) VALUES %s
+"""
+
+
 
 PG_METER_LOAD_PROFILE_METERS = """
 SELECT e -> 'p' ->> 'serial' AS zavod_raqami
