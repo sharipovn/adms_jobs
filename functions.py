@@ -781,3 +781,27 @@ def run_radiomer_meter_info_task_many(source_name, table, insert_query, operatio
         write_log(table, f'history: {history_message}', 'ERROR')
 
     return result, success, message
+
+
+def retrieve_import_pg_many(pg_query, table, insert_query, operation_date=None):
+    start = time.perf_counter()
+    result = None
+    rows, success, message = pg_select(pg_query)
+    if success:
+        result, success, message = pg_insert(table, insert_query, rows, operation_date, can_be_many_per_day=True)
+    minutes = round((time.perf_counter() - start) / 60, 2)
+    write_log(table, f'{message} | {minutes} min', 'INFO' if success else 'ERROR')
+    return result, success, message
+
+
+def run_task_pg_many(source_name, pg_query, table, insert_query, operation_date=None):
+    started_at = datetime.now().astimezone()
+    start = time.perf_counter()
+    result, success, message = retrieve_import_pg_many(pg_query, table, insert_query, operation_date)
+    minutes = round((time.perf_counter() - start) / 60, 2)
+
+    _, history_success, history_message = write_history(source_name, success, f'{message} | {minutes} min', started_at)
+    if not history_success:
+        write_log(table, f'history: {history_message}', 'ERROR')
+
+    return result, success, message

@@ -455,3 +455,53 @@ INSERT INTO adms.radiomer_meter_info (
 ) VALUES %s
 ON CONFLICT (number, last_time) DO NOTHING
 """
+
+
+PG_R_OIK_DATA = """
+SELECT
+    (x.j->>'current_timestamp')::timestamp AS current_ts,
+    r.reg->>'name' AS hudud,
+    COALESCE(v.viloyat, r.reg->>'name') AS viloyat,
+    (r.reg->'tekushie'->>'fakt')::int AS tek_fakt,
+    (r.reg->'tekushie'->>'zadan')::int AS tek_zadan,
+    (r.reg->'tekushie'->>'razn')::int AS tek_razn,
+    (r.reg->'s_nachala_sutok'->>'fakt')::int AS sut_fakt,
+    (r.reg->'s_nachala_sutok'->>'zadan')::int AS sut_zadan,
+    (r.reg->'s_nachala_sutok'->>'razn')::int AS sut_razn
+FROM (
+    SELECT d.json_data::jsonb AS j
+    FROM door.oik_data d
+    WHERE d.data_type = 'data'
+    ORDER BY (d.json_data::jsonb->>'current_timestamp')::timestamp DESC
+    LIMIT 1
+) x
+CROSS JOIN LATERAL jsonb_array_elements(x.j->'regions') WITH ORDINALITY AS r(reg, ord)
+LEFT JOIN (VALUES
+    ('К-КЭС', 'Qoraqalpoq R.'),
+    ('АндЭС', 'Andijon v.'),
+    ('БухЭС', 'Buxoro v.'),
+    ('ДжЭС', 'Jizzax v.'),
+    ('КашЭС', 'Qashqadaryo v.'),
+    ('НамЭС', 'Namangan v.'),
+    ('НавЭС', 'Navoiy v.'),
+    ('СамЭС', 'Samarqand v.'),
+    ('СурхЭС', 'Surxondaryo v.'),
+    ('СДЭС', 'Sirdaryo v.'),
+    ('ТашЭС', 'Toshkent v.'),
+    ('ФерЭС', 'Farg‘ona v.'),
+    ('ХорЭС', 'Xorazm v.'),
+    ('ТашГор', 'Toshkent sh.')
+) AS v(hudud, viloyat) ON v.hudud = r.reg->>'name'
+ORDER BY r.ord
+"""
+
+
+PG_OIK_DATA_INSERT = """
+INSERT INTO adms.oik_data (
+    current_ts, hudud, viloyat,
+    tek_fakt, tek_zadan, tek_razn,
+    sut_fakt, sut_zadan, sut_razn,
+    operation_date, insert_time
+) VALUES %s
+ON CONFLICT (current_ts, hudud) DO NOTHING
+"""
