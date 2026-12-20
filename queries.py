@@ -467,7 +467,8 @@ SELECT
     (r.reg->'tekushie'->>'razn')::int AS tek_razn,
     (r.reg->'s_nachala_sutok'->>'fakt')::int AS sut_fakt,
     (r.reg->'s_nachala_sutok'->>'zadan')::int AS sut_zadan,
-    (r.reg->'s_nachala_sutok'->>'razn')::int AS sut_razn
+    (r.reg->'s_nachala_sutok'->>'razn')::int AS sut_razn,
+    (x.j->>'l530_l532_l539')::int AS l530_l532_l539
 FROM (
     SELECT d.json_data::jsonb AS j
     FROM door.oik_data d
@@ -501,6 +502,7 @@ INSERT INTO adms.oik_data (
     current_ts, hudud, viloyat,
     tek_fakt, tek_zadan, tek_razn,
     sut_fakt, sut_zadan, sut_razn,
+    l530_l532_l539,
     operation_date, insert_time
 ) VALUES %s
 ON CONFLICT (current_ts, hudud) DO NOTHING
